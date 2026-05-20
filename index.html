@@ -338,7 +338,7 @@ body{
   <div class="loader-title">琴澳创新产业园 · 筹开仪表盘</div>
   <div class="loader-desc" id="loaderDesc">正在加载数据...</div>
   <button class="loader-btn" id="pickBtn" style="display:none" onclick="document.getElementById('fileInput').click()">选择 Excel 数据文件</button>
-  <div class="loader-hint" id="loaderHint" style="display:none">首次使用请选择「筹开计划数据.xlsx」，之后打开将自动加载。</div>
+  <div class="loader-hint" id="loaderHint" style="display:none">本地打开时请手动选择「筹开计划数据.xlsx」；部署到服务器后将自动加载。</div>
   <input type="file" id="fileInput" accept=".xlsx,.xls" onchange="handleFile(this)">
 </div>
 
@@ -421,34 +421,7 @@ var CAT_CLS = {'招商':'cat-招商','运营':'cat-运营','物业':'cat-物业'
 var STATUS_MAP = {'完成':'done','关键节点':'progress','待办':'pending','推进':'progress','启动':'progress','审核':'progress','投用':'progress','预警':'warning'};
 var currentFilter = 'all';
 
-/* ========== INDEXEDDB CACHE ========== */
-var DB_NAME='DashboardCache', STORE='files';
-
-function openDB(cb){
-  var req = indexedDB.open(DB_NAME, 1);
-  req.onupgradeneeded = function(e){ e.target.result.createObjectStore(STORE); };
-  req.onsuccess = function(e){ cb(null, e.target.result); };
-  req.onerror = function(e){ cb(e); };
-}
-
-function saveToCache(buf){
-  openDB(function(err, db){
-    if(err) return;
-    var tx = db.transaction(STORE,'readwrite');
-    tx.objectStore(STORE).put(buf, 'excel');
-  });
-}
-
-function loadFromCache(cb){
-  openDB(function(err, db){
-    if(err){ cb(err); return; }
-    var tx = db.transaction(STORE,'readonly');
-    var req = tx.objectStore(STORE).get('excel');
-    req.onsuccess = function(){ cb(null, req.result); };
-    req.onerror = function(){ cb(req.error); };
-  });
-}
-
+/* ========== LOAD & PARSE ========== */
 function loadFromArrayBuffer(buf){
   try{
     var wb = XLSX.read(new Uint8Array(buf), {type:'array', cellDates:false});
@@ -465,35 +438,39 @@ function showFallback(msg){
   document.getElementById('loaderHint').style.display = '';
 }
 
-/* ========== AUTO LOAD ========== */
-loadFromCache(function(err, buf){
-  if(!err && buf){
-    loadFromArrayBuffer(buf);
-  } else {
-    showFallback('首次使用，请选择数据文件');
-  }
+/* ========== AUTO LOAD (server first, then file picker) ========== */
+function fetchExcel(cb){
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', '筹开计划数据.xlsx?t=' + Date.now(), true);
+  xhr.responseType = 'arraybuffer';
+  xhr.onload = function(){
+    if(xhr.status >= 200 && xhr.status < 300){ cb(null, xhr.response); }
+    else{ cb(new Error('HTTP '+xhr.status)); }
+  };
+  xhr.onerror = function(){ cb(new Error('网络错误')); };
+  xhr.send();
+}
+
+fetchExcel(function(err, buf){
+  if(!err && buf){ loadFromArrayBuffer(buf); }
+  else{ showFallback('未能加载数据文件'); }
 });
 
 function reloadData(){
-  document.getElementById('fileInput2').click();
+  fetchExcel(function(err, buf){
+    if(!err && buf){ loadFromArrayBuffer(buf); }
+    else{ document.getElementById('fileInput2').click(); }
+  });
 }
 
-/* ========== FILE HANDLING ========== */
+/* ========== FILE HANDLING (fallback) ========== */
 function handleFile(input) {
   var file = input.files[0];
   if (!file) return;
   var reader = new FileReader();
   reader.onload = function(e) {
     try {
-      var buf = e.target.result;
-      var data = new Uint8Array(buf);
-      var wb = XLSX.read(data, {type:'array', cellDates:false});
-      parseWorkbook(wb);
-      renderDashboard();
-      // Cache to IndexedDB
-      saveToCache(buf);
-      document.getElementById('loaderOverlay').classList.add('hidden');
-      setTimeout(function(){ document.getElementById('loaderOverlay').style.display='none'; }, 600);
+      loadFromArrayBuffer(e.target.result);
     } catch(err) {
       alert('解析Excel文件失败：' + err.message);
     }
