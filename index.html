@@ -111,29 +111,55 @@ body{
 .phase-badge .label{font-size:10px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase}
 .phase-badge .date{font-size:16px;font-weight:700;color:var(--gold);margin-top:2px}
 
-/* STATS */
+/* STATS — neon-border tech cards */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:16px 24px;max-width:100%;margin:0 auto}
 .stat-card{
-  position:relative;overflow:hidden;padding:22px 24px;border-radius:var(--radius-lg);
-  border:1px solid #3A3E49;box-shadow:var(--shadow-metal);transition:all .3s;animation:fadeInUp .6s ease both;
+  position:relative;
+  padding:28px 20px 22px;
+  border-radius:10px;
+  border:1px solid rgba(212,175,55,.35);
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"),
+    linear-gradient(160deg,rgba(26,26,34,.95) 0%,rgba(18,18,23,.98) 100%);
+  box-shadow:0 0 8px rgba(212,175,55,.12),0 0 20px rgba(212,175,55,.04),inset 0 1px 0 rgba(255,255,255,.03);
+  animation:fadeInUp .6s ease both;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  transition:all .35s ease;
+  backdrop-filter:blur(2px);
 }
-.stat-card:nth-child(1){animation-delay:.1s}.stat-card:nth-child(2){animation-delay:.2s}
-.stat-card:nth-child(3){animation-delay:.3s}.stat-card:nth-child(4){animation-delay:.4s}
-.stat-card:hover{box-shadow:var(--shadow-elevated),0 0 16px var(--gold-glow);transform:translateY(-2px)}
-.stat-card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
-.stat-card::after{content:'';position:absolute;bottom:0;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,#4A4E57,transparent);opacity:.4}
-.stat-icon{
-  width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-  font-size:20px;margin-bottom:14px;background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(212,175,55,.02));
-  border:1px solid rgba(184,186,188,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+.stat-card:nth-child(1){animation-delay:.1s}
+.stat-card:nth-child(2){animation-delay:.15s}
+.stat-card:nth-child(3){animation-delay:.2s}
+.stat-card:nth-child(4){animation-delay:.25s}
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(212,175,55,.55);
+  box-shadow:0 0 12px rgba(212,175,55,.2),0 0 30px rgba(212,175,55,.08),0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.04);
 }
-.stat-num{
-  font-size:34px;font-weight:800;letter-spacing:-1px;
-  background:linear-gradient(135deg,#F0D890,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+.stat-card .stat-num{
+  font-size:52px;font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:12px;
+  color:#d4af37;
+  text-shadow:0 0 12px rgba(212,175,55,.3),0 0 4px rgba(212,175,55,.5);
+  transition:text-shadow .35s ease;
 }
-.stat-label{font-size:12px;color:var(--text-dim);margin-top:5px;letter-spacing:.5px}
-.stat-card.danger .stat-num{background:linear-gradient(135deg,#d46a6a,#B84A4A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.stat-card.danger .stat-icon{background:var(--danger-glow);border-color:rgba(184,74,74,.15)}
+.stat-card:hover .stat-num{
+  text-shadow:0 0 18px rgba(212,175,55,.45),0 0 6px rgba(212,175,55,.7);
+}
+.stat-icon{width:64px;height:64px;margin-bottom:14px;filter:drop-shadow(0 0 4px rgba(212,175,55,.15))}
+.stat-icon svg{width:100%;height:100%}
+.stat-label{font-size:12px;color:rgba(255,255,255,.4);letter-spacing:.5px}
+.stat-card.danger{border-color:rgba(184,74,74,.35);box-shadow:0 0 8px rgba(184,74,74,.12),0 0 20px rgba(184,74,74,.04)}
+.stat-card.danger .stat-num{color:#c84040;text-shadow:0 0 12px rgba(184,74,74,.3)}
+.stat-card.danger:hover{border-color:rgba(184,74,74,.55);box-shadow:0 0 12px rgba(184,74,74,.2),0 0 30px rgba(184,74,74,.08),0 8px 24px rgba(0,0,0,.4)}
+/* first-card split layout */
+.stat-card.stat-card-first{flex-direction:row;justify-content:space-between;align-items:center;padding:22px 26px}
+.stat-card.stat-card-first .stat-num,.stat-card.stat-card-first .stat-icon,.stat-card.stat-card-first .stat-label{margin-bottom:0}
+.scf-left{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
+.scf-num{font-size:56px;font-weight:800;color:#d4af37;text-shadow:0 0 14px rgba(212,175,55,.35),0 0 5px rgba(212,175,55,.55);line-height:1;transition:text-shadow .35s ease}
+.stat-card.stat-card-first:hover .scf-num{text-shadow:0 0 20px rgba(212,175,55,.5),0 0 8px rgba(212,175,55,.7)}
+.scf-label{display:inline-block;padding:5px 18px;border-radius:20px;border:1px solid rgba(212,175,55,.3);font-size:12px;color:rgba(212,175,55,.7);letter-spacing:.5px;background:rgba(212,175,55,.05)}
+.scf-right{width:110px;height:110px;flex-shrink:0}
+.scf-right svg{width:100%;height:100%}
 
 /* TAB NAV */
 .tab-nav{
@@ -565,6 +591,35 @@ function parseWorkbook(wb) {
       });
     }
   }
+
+  // --- Phase dates sheet (标段完工时间) ---
+  appData.phase1Date = '';
+  appData.phase2Date = '';
+  for (var si = 0; si < wb.SheetNames.length; si++) {
+    if (wb.SheetNames[si].indexOf('完工') >= 0 || wb.SheetNames[si].indexOf('标段') >= 0) {
+      var wsP = wb.Sheets[wb.SheetNames[si]];
+      var rowsP = XLSX.utils.sheet_to_json(wsP, {header:1, defval:''});
+      for (var pi = 0; pi < rowsP.length; pi++) {
+        var label = String(rowsP[pi][0] || '').trim();
+        var val = rowsP[pi][1];
+        if (!val) continue;
+        var dStr = '';
+        if (val instanceof Date) {
+          dStr = val.getFullYear() + '/' + (val.getMonth()+1) + '/' + val.getDate();
+        } else if (typeof val === 'number') {
+          // Excel serial date: days since 1899-12-30
+          var utcDays = Math.floor(val - 25569);
+          var d = new Date(utcDays * 86400000);
+          dStr = d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate();
+        } else {
+          dStr = String(val).replace(/-/g,'/').trim();
+        }
+        if (label.indexOf('一') >= 0) appData.phase1Date = dStr;
+        if (label.indexOf('二') >= 0) appData.phase2Date = dStr;
+      }
+      break;
+    }
+  }
 }
 
 /* ========== RENDER ========== */
@@ -579,6 +634,8 @@ function renderDashboard() {
   document.getElementById('statsBar').style.display = '';
   document.getElementById('tabNav').style.display = '';
   document.getElementById('footerArea').style.display = '';
+  if (appData.phase1Date) document.getElementById('phase1Date').textContent = appData.phase1Date;
+  if (appData.phase2Date) document.getElementById('phase2Date').textContent = appData.phase2Date;
   document.getElementById('loadTime').textContent = new Date().toLocaleString('zh-CN');
   var warnLinked = appData.warnings.filter(function(w){return w.type==='关联任务'}).length;
   document.getElementById('warnDesc').textContent = '共'+appData.warnings.length+'项预警，其中'+warnLinked+'项与倒排计划任务直接关联。';
@@ -625,6 +682,106 @@ function initStickyHeader(){
   window.addEventListener('resize', function(){ built=false; requestAnimationFrame(update); });
 }
 
+/* SVG icon templates for stat cards */
+/* SVG icon ring template builder */
+function makeIcon(innerSvg){
+  var g = '#d4af37', gA = 'rgba(212,175,55,', bg = '#121217';
+  var rays = '';
+  for(var i=0;i<36;i++){
+    var a = i*10*Math.PI/180;
+    var x1 = 32+17*Math.cos(a), y1 = 32+17*Math.sin(a);
+    var x2 = 32+27*Math.cos(a), y2 = 32+27*Math.sin(a);
+    rays += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+g+'" stroke-width="0.5" opacity="0.5"/>';
+  }
+  return '<svg viewBox="0 0 64 64" fill="none">'
+    +'<circle cx="32" cy="32" r="29" stroke="'+gA+'.22)" stroke-width="1"/>'
+    +'<circle cx="32" cy="32" r="16" stroke="'+gA+'.18)" stroke-width="0.8"/>'
+    + rays
+    +'<circle cx="32" cy="3" r="2.8" fill="'+bg+'" stroke="'+g+'" stroke-width="1"/>'
+    +'<circle cx="32" cy="61" r="2.8" fill="'+bg+'" stroke="'+g+'" stroke-width="1"/>'
+    +'<circle cx="3" cy="32" r="2.8" fill="'+bg+'" stroke="'+g+'" stroke-width="1"/>'
+    +'<circle cx="61" cy="32" r="2.8" fill="'+bg+'" stroke="'+g+'" stroke-width="1"/>'
+    + innerSvg
+    +'</svg>';
+}
+
+var STAT_ICONS = {
+  doc: makeIcon(
+    '<rect x="26" y="23" width="12" height="16" rx="1" stroke="#d4af37" stroke-width="1.2" fill="none"/>'
+    +'<path d="M34 23V26H38" stroke="#d4af37" stroke-width="1" fill="none"/>'
+    +'<line x1="28.5" y1="29" x2="35.5" y2="29" stroke="rgba(212,175,55,.4)" stroke-width="0.8"/>'
+    +'<line x1="28.5" y1="32" x2="35.5" y2="32" stroke="rgba(212,175,55,.4)" stroke-width="0.8"/>'
+    +'<line x1="28.5" y1="35" x2="33" y2="35" stroke="rgba(212,175,55,.4)" stroke-width="0.8"/>'
+  ),
+  check: makeIcon(
+    '<circle cx="32" cy="32" r="8" stroke="#d4af37" stroke-width="1.2" fill="none"/>'
+    +'<polyline points="28,32 31,35 36,29" stroke="#d4af37" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+  ),
+  sync: makeIcon(
+    '<path d="M37 27a7 7 0 00-13-1.5" stroke="#d4af37" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+    +'<polyline points="23.5 22.5 24 28 29 27" stroke="#d4af37" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'<path d="M27 37a7 7 0 0013 1.5" stroke="#d4af37" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+    +'<polyline points="40.5 41.5 40 36 35 37" stroke="#d4af37" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+  ),
+  warn: makeIcon(
+    '<path d="M32 24L24 40h16L32 24z" stroke="#d4af37" stroke-width="1.2" fill="none" stroke-linejoin="round"/>'
+    +'<line x1="32" y1="29" x2="32" y2="34" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>'
+    +'<circle cx="32" cy="37" r="1" fill="#d4af37"/>'
+  )
+};
+
+/* first card — segmented ring + metallic document icon */
+function makeFirstIcon(){
+  var cx=60,cy=60,r=52,g='#d4af37',gBright='#f0d890',gDim='#6b5a2a',gGray='#555';
+  function pt(deg){var rad=(deg-90)*Math.PI/180;return[(cx+r*Math.cos(rad)).toFixed(1),(cy+r*Math.sin(rad)).toFixed(1)];}
+  /* segmented outer ring — 20 arcs, 13 bright + 7 dim */
+  var segs='',n=20,arcD=15,step=360/n;
+  for(var i=0;i<n;i++){
+    var a1=i*step,a2=a1+arcD,p1=pt(a1),p2=pt(a2);
+    var d='M'+p1[0]+','+p1[1]+' A'+r+','+r+' 0 0,1 '+p2[0]+','+p2[1];
+    if(i<13){
+      segs+='<path d="'+d+'" stroke="'+g+'" stroke-width="3.5" fill="none" stroke-linecap="round" filter="url(#segGlow)"/>';
+    }else{
+      segs+='<path d="'+d+'" stroke="'+gDim+'" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.45"/>';
+    }
+  }
+  /* metallic document icon */
+  var doc='<g filter="url(#docShd)">'
+    +'<path d="M48 44L48 76 72 76 72 52 66 44Z" fill="url(#metalGrad)" stroke="'+g+'" stroke-width="0.8"/>'
+    +'<path d="M66 44L66 52 72 52" fill="url(#foldGrad)" stroke="'+g+'" stroke-width="0.6" opacity="0.85"/>'
+    +'<line x1="48" y1="44.3" x2="66" y2="44.3" stroke="rgba(240,216,144,0.5)" stroke-width="0.6"/>'
+    +'<line x1="48.3" y1="44" x2="48.3" y2="76" stroke="rgba(240,216,144,0.3)" stroke-width="0.4"/>'
+    +'<line x1="48" y1="75.7" x2="72" y2="75.7" stroke="rgba(0,0,0,0.35)" stroke-width="0.6"/>'
+    +'<line x1="71.7" y1="52" x2="71.7" y2="76" stroke="rgba(0,0,0,0.3)" stroke-width="0.4"/>'
+    +'<line x1="52" y1="57" x2="68" y2="57" stroke="'+g+'" stroke-width="0.7" opacity="0.3"/>'
+    +'<line x1="52" y1="61" x2="68" y2="61" stroke="'+g+'" stroke-width="0.7" opacity="0.3"/>'
+    +'<line x1="52" y1="65" x2="64" y2="65" stroke="'+g+'" stroke-width="0.7" opacity="0.3"/>'
+    +'<line x1="52" y1="69" x2="60" y2="69" stroke="'+g+'" stroke-width="0.7" opacity="0.3"/>'
+    +'</g>';
+  return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">'
+    +'<defs>'
+    +'<linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">'
+    +  '<stop offset="0%" stop-color="#c49838"/><stop offset="20%" stop-color="#dcc070"/>'
+    +  '<stop offset="45%" stop-color="#f0d880"/><stop offset="55%" stop-color="#e0c468"/>'
+    +  '<stop offset="80%" stop-color="#c8a040"/><stop offset="100%" stop-color="#a07828"/>'
+    +'</linearGradient>'
+    +'<linearGradient id="foldGrad" x1="0%" y1="0%" x2="100%" y2="100%">'
+    +  '<stop offset="0%" stop-color="#b89040"/><stop offset="100%" stop-color="#8a6828"/>'
+    +'</linearGradient>'
+    +'<filter id="segGlow" x="-50%" y="-50%" width="200%" height="200%">'
+    +  '<feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b"/>'
+    +  '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>'
+    +'</filter>'
+    +'<filter id="docShd" x="-20%" y="-20%" width="140%" height="140%">'
+    +  '<feDropShadow dx="1.5" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.6"/>'
+    +'</filter>'
+    +'</defs>'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="42" stroke="'+gGray+'" stroke-width="0.8" fill="none" opacity="0.35"/>'
+    + segs
+    + doc
+    +'</svg>';
+}
+
 function renderStats() {
   var total = appData.tasks.length;
   var doneCount = 0, inProgress = 0, warnCount = 0;
@@ -638,11 +795,10 @@ function renderStats() {
     if (t.warn && t.warn !== '0') { warnCount++; warned[t.warn]=1; }
   });
   var uniqueWarns = Object.keys(warned).length;
-  var html = '<div class="stat-card">'
-    + '<div class="stat-icon">📋</div><div class="stat-num">'+total+'</div><div class="stat-label">总任务数</div></div>'
-    + '<div class="stat-card"><div class="stat-icon">✅</div><div class="stat-num">'+doneCount+'</div><div class="stat-label">里程碑全部完成</div></div>'
-    + '<div class="stat-card"><div class="stat-icon">🔄</div><div class="stat-num">'+inProgress+'</div><div class="stat-label">进行中</div></div>'
-    + '<div class="stat-card danger"><div class="stat-icon">⚠️</div><div class="stat-num">'+uniqueWarns+'</div><div class="stat-label">预警事项</div></div>';
+  var html = '<div class="stat-card stat-card-first"><div class="scf-left"><div class="scf-num">'+total+'</div><div class="scf-label">总任务数</div></div><div class="scf-right">'+makeFirstIcon()+'</div></div>'
+    + '<div class="stat-card"><div class="stat-num">'+doneCount+'</div><div class="stat-icon">'+STAT_ICONS.check+'</div><div class="stat-label">里程碑全部完成</div></div>'
+    + '<div class="stat-card"><div class="stat-num">'+inProgress+'</div><div class="stat-icon">'+STAT_ICONS.sync+'</div><div class="stat-label">进行中</div></div>'
+    + '<div class="stat-card danger"><div class="stat-num">'+uniqueWarns+'</div><div class="stat-icon">'+STAT_ICONS.warn+'</div><div class="stat-label">预警事项</div></div>';
   document.getElementById('statsBar').innerHTML = html;
 }
 
