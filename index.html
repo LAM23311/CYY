@@ -155,8 +155,8 @@ body{
 .stat-card.stat-card-first{flex-direction:row;justify-content:space-between;align-items:center;padding:22px 26px}
 .stat-card.stat-card-first .stat-num,.stat-card.stat-card-first .stat-icon,.stat-card.stat-card-first .stat-label{margin-bottom:0}
 .scf-left{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
-.scf-num{font-size:56px;font-weight:800;color:#d4af37;text-shadow:0 0 14px rgba(212,175,55,.35),0 0 5px rgba(212,175,55,.55);line-height:1;transition:text-shadow .35s ease}
-.stat-card.stat-card-first:hover .scf-num{text-shadow:0 0 20px rgba(212,175,55,.5),0 0 8px rgba(212,175,55,.7)}
+.scf-num{font-size:56px;font-weight:800;color:#d4af37;font-family:'DIN Alternate','DIN','Oswald','Bebas Neue','Microsoft YaHei',sans-serif;text-shadow:0 0 1px rgba(212,175,55,.6);line-height:1;transition:text-shadow .35s ease;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:1px}
+.stat-card.stat-card-first:hover .scf-num{text-shadow:0 0 6px rgba(212,175,55,.25)}
 .scf-label{display:inline-block;padding:5px 18px;border-radius:20px;border:1px solid rgba(212,175,55,.3);font-size:12px;color:rgba(212,175,55,.7);letter-spacing:.5px;background:rgba(212,175,55,.05)}
 .scf-right{width:110px;height:110px;flex-shrink:0}
 .scf-right svg{width:100%;height:100%}
@@ -768,17 +768,19 @@ function docSvg(s){
     +'<line x1="52" y1="69" x2="60" y2="69" stroke="#d4af37" stroke-width="0.7" opacity="0.3"/>';
 }
 function checkSvg(){
-  return '<polyline points="48,60 55,67 72,50" stroke="#d4af37" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  return '<circle cx="60" cy="60" r="13" stroke="#d4af37" stroke-width="1.8" fill="none"/>'
+    +'<polyline points="52,60 57,66 68,53" stroke="#d4af37" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
 }
 function syncSvg(){
-  return '<path d="M53 47a11 11 0 0 1 14 2" stroke="#d4af37" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
-    +'<polyline points="67 46 68 52 62 50" stroke="#d4af37" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-    +'<path d="M67 73a11 11 0 0 1-14-2" stroke="#d4af37" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
-    +'<polyline points="53 74 52 68 58 70" stroke="#d4af37" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  return '<path d="M54 48a12 12 0 0 1 13 1" stroke="#d4af37" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    +'<polyline points="67 46 68 53 61 51" stroke="#d4af37" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'<path d="M66 72a12 12 0 0 1-13-1" stroke="#d4af37" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    +'<polyline points="53 74 52 67 59 69" stroke="#d4af37" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
 }
 function warnSvg(){
-  return '<line x1="60" y1="48" x2="60" y2="63" stroke="#c84040" stroke-width="2.5" stroke-linecap="round"/>'
-    +'<circle cx="60" cy="70" r="2" fill="#c84040"/>';
+  return '<path d="M60 46L50 66h20L60 46z" stroke="#c84040" stroke-width="2" fill="none" stroke-linejoin="round"/>'
+    +'<line x1="60" y1="54" x2="60" y2="60" stroke="#c84040" stroke-width="2.8" stroke-linecap="round"/>'
+    +'<circle cx="60" cy="64" r="1.8" fill="#c84040"/>';
 }
 
 function renderStats() {
@@ -795,7 +797,7 @@ function renderStats() {
   });
   var uniqueWarns = Object.keys(warned).length;
   var html = '<div class="stat-card stat-card-first"><div class="scf-left"><div class="scf-num">'+total+'</div><div class="scf-label">总任务数</div></div><div class="scf-right">'+makeCardIcon(docSvg('a'),'a',false)+'</div></div>'
-    + '<div class="stat-card stat-card-first"><div class="scf-left"><div class="scf-num">'+doneCount+'</div><div class="scf-label">里程碑全部完成</div></div><div class="scf-right">'+makeCardIcon(checkSvg(),'b',false)+'</div></div>'
+    + '<div class="stat-card stat-card-first"><div class="scf-left"><div class="scf-num">'+doneCount+'</div><div class="scf-label">里程碑完成数</div></div><div class="scf-right">'+makeCardIcon(checkSvg(),'b',false)+'</div></div>'
     + '<div class="stat-card stat-card-first"><div class="scf-left"><div class="scf-num">'+inProgress+'</div><div class="scf-label">进行中</div></div><div class="scf-right">'+makeCardIcon(syncSvg(),'c',false)+'</div></div>'
     + '<div class="stat-card stat-card-first danger"><div class="scf-left"><div class="scf-num">'+uniqueWarns+'</div><div class="scf-label">预警事项</div></div><div class="scf-right">'+makeCardIcon(warnSvg(),'d',true)+'</div></div>';
   document.getElementById('statsBar').innerHTML = html;
