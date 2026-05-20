@@ -795,7 +795,7 @@ function renderStats() {
     else if (hasMs) inProgress++;
     if (t.warn && t.warn !== '0') { warnCount++; warned[t.warn]=1; }
   });
-  var uniqueWarns = Object.keys(warned).length;
+  var uniqueWarns = appData.warnings.length;
   var html = '<div class="stat-card stat-card-first"><div class="scf-left"><div class="scf-num">'+total+'</div><div class="scf-label">总任务数</div></div><div class="scf-right">'+makeCardIcon(docSvg('a'),'a',false)+'</div></div>'
     + '<div class="stat-card stat-card-first"><div class="scf-left"><div class="scf-num">'+doneCount+'</div><div class="scf-label">里程碑完成数</div></div><div class="scf-right">'+makeCardIcon(checkSvg(),'b',false)+'</div></div>'
     + '<div class="stat-card stat-card-first"><div class="scf-left"><div class="scf-num">'+inProgress+'</div><div class="scf-label">进行中</div></div><div class="scf-right">'+makeCardIcon(syncSvg(),'c',false)+'</div></div>'
